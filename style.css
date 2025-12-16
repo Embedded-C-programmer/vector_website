@@ -1,0 +1,837 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Layout fix for footer */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  background: #0a2a66;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Navbar */
+/* nav {
+  background: #123c91;
+  padding: 10px;
+  text-align: center;
+} */
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px;
+  background: #123c91;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+nav a {
+  position: relative;
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 5px 0;
+}
+
+/* underline animation */
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 3px;
+  background: #ff9800;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ================= SLIDER ================= */
+
+.slider {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  /* stable height */
+  background: #000;
+  overflow: hidden;
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slides::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://t3.ftcdn.net/jpg/07/25/99/22/360_F_725992250_qSy60zFK5j3ao6zOQmXx0PuX676zduAZ.jpg") center/cover no-repeat;
+  filter: blur(20px);
+  transform: scale(1.1);
+  z-index: 1;
+}
+
+.slides img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Blurred background */
+.bg-blur {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px);
+  transform: scale(1.1);
+  z-index: 1;
+}
+
+/* Main image */
+.slides img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Caption text */
+.caption {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 6px;
+  text-align: center;
+  z-index: 3;
+  /* 🔥 MOST IMPORTANT */
+}
+
+
+
+
+/* Caption */
+/* .caption {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 6px;
+  text-align: center;
+} */
+
+.caption {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 6px;
+  text-align: center;
+  z-index: 3;
+
+  opacity: 0;
+  /* start hidden */
+}
+
+.caption.animate {
+  animation: fadeSlideUp 0.9s ease forwards;
+}
+
+
+
+/* Fade animation */
+.fade {
+  animation: fadeEffect 1.2s;
+}
+
+@keyframes fadeEffect {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+
+/* Prev / Next */
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: white;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
+
+/* Dots */
+.dots {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+}
+
+.dot {
+  height: 12px;
+  width: 12px;
+  margin: 0 5px;
+  background: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: #ff9800;
+}
+
+/* Enroll button */
+.slider-btn {
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+  padding: 10px 22px;
+  background: #ff9800;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  background: #0a2a66;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: auto;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .slider {
+    height: 45vh;
+  }
+
+  .caption h2 {
+    font-size: 18px;
+  }
+
+  .caption p {
+    font-size: 14px;
+  }
+}
+
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  nav a {
+    display: block;
+    margin: 8px 0;
+  }
+}
+
+/* ===== SLIDER ===== */
+
+.slides {
+  animation: slideText 1.5s ease-in-out;
+}
+
+@keyframes slideText {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slider {
+  position: relative;
+  max-width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+
+/* Caption overlay */
+.caption {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px 25px;
+  border-radius: 6px;
+}
+
+.fade {
+  animation: fade 1.2s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Buttons */
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  padding: 12px;
+  font-size: 22px;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  border-radius: 50%;
+  user-select: none;
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
+
+.prev:hover,
+.next:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Dots */
+.dots {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+}
+
+.dot {
+  height: 12px;
+  width: 12px;
+  margin: 0 4px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.active {
+  background-color: #ff9800;
+}
+
+/* Button */
+.slider-btn {
+  position: absolute;
+  bottom: 15px;
+  right: 30px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff9800;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .slider {
+    height: 250px;
+  }
+
+  .caption h2 {
+    font-size: 18px;
+  }
+
+  .caption p {
+    font-size: 14px;
+  }
+}
+
+
+/*Courses CSS starts*/
+
+/* .section {
+  padding: 50px 20px;
+  background: #f4f6fb;
+}
+
+.carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  padding: 20px;
+} */
+.section {
+  flex: 1;
+  padding: 50px 20px;
+  background: #f4f6fb;
+}
+
+.carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 20px;
+}
+
+.course-card {
+  min-width: 240px;
+  height: 180px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover effect */
+.course-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.course-card h3 {
+  margin-top: 10px;
+  color: #0a2a66;
+}
+
+/* Icon */
+.icon {
+  font-size: 40px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 450px;
+  margin: 120px auto;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+  animation: popUp 0.4s ease;
+}
+
+@keyframes popUp {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* Syllabus section */
+.section.syllabus {
+  flex: 1;
+  padding: 50px 20px;
+  background: #f4f6fb;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section.syllabus h2 {
+  color: #0a2a66;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  font-size: 28px;
+  border-bottom: 2px solid #ff9800;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.section.syllabus ul {
+  list-style-type: disc;
+  padding-left: 25px;
+  margin-bottom: 20px;
+}
+
+.section.syllabus ul li {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 8px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Optional hover effect on syllabus items */
+.section.syllabus ul li:hover {
+  color: #ff9800;
+  transform: translateX(5px);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section.syllabus h2 {
+    font-size: 22px;
+  }
+
+  .section.syllabus ul li {
+    font-size: 14px;
+  }
+}
+
+
+
+.syllabus-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #ff9800;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.syllabus-btn:hover {
+  background: #e68900;
+}
+
+@media (max-width: 768px) {
+  .carousel {
+    overflow-x: auto;
+  }
+
+  .course-card {
+    min-width: 200px;
+  }
+}
+
+
+
+
+
+/* ===== FORM STYLES ===== */
+.form-container {
+  width: 350px;
+  margin: 60px auto;
+  background: #f4f4f4;
+  padding: 25px;
+  border-radius: 8px;
+  animation: formFade 1s ease;
+}
+
+@keyframes formFade {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 10px;
+  background: #2196f3;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== CONTACT PAGE ===== */
+.contact-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.contact-card {
+  background: #f4f4f4;
+  width: 320px;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: left;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  animation: contactFade 1s ease-in-out;
+}
+
+.contact-card h2 {
+  color: #2196f3;
+  margin-bottom: 12px;
+}
+
+.contact-card p {
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@keyframes contactFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Friendly */
+@media (max-width: 768px) {
+  .contact-card {
+    width: 90%;
+  }
+}
+
+/* ===== COURSE IMAGE CARDS ===== */
+.course-image-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.course-img-card {
+  width: 280px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.course-img-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.course-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.course-info h3 {
+  color: #2196f3;
+  margin-bottom: 8px;
+}
+
+.course-info p {
+  font-size: 14px;
+  color: #333;
+}
+
+/* Hover Animation */
+.course-img-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .course-img-card {
+    width: 90%;
+  }
+}
+
+/* ===== CAROUSEL ===== */
+
+
+.course-card {
+  min-width: 220px;
+  background: #f4f4f4;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.course-card:hover {
+  transform: scale(1.08);
+}
+
+.icon {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  background: white;
+  width: 300px;
+  margin: 15% auto;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.syllabus-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 15px;
+  background: #2196f3;
+  color: white;
+  text-decoration: none;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== SYLLABUS ===== */
+.syllabus ul {
+  max-width: 500px;
+  margin: 10px auto 30px;
+  text-align: left;
+}

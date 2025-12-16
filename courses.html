@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Courses | Vector India</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1>Our Courses</h1>
+    <p>Choose Your Technology Path</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="registration.html">Registration</a>
+    <a href="syllabus.html">Syllabus</a>
+  </nav>
+
+  <section class="section">
+    <div class="carousel">
+      <div class="course-card">
+        <div class="icon">🔌</div>
+        <h3>Embedded Systems</h3>
+      </div>
+
+      <div class="course-card">
+        <div class="icon">💻</div>
+        <h3>Full Stack Development</h3>
+      </div>
+
+      <div class="course-card">
+        <div class="icon">🤖</div>
+        <h3>AI & ML</h3>
+      </div>
+
+      <div class="course-card">
+        <div class="icon">⚡</div>
+        <h3>Short-Term Courses</h3>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Vector India</p>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const carousel = document.querySelector(".carousel");
+      let scrollAmount = 0;
+
+      if (carousel) {
+        setInterval(() => {
+          scrollAmount += 260;
+          if (scrollAmount >= carousel.scrollWidth - carousel.clientWidth) {
+            scrollAmount = 0;
+          }
+          carousel.scrollTo({ left: scrollAmount, behavior: "smooth" });
+        }, 2500);
+      }
+
+      let autoScroll;
+
+      if (carousel) {
+        autoScroll = setInterval(scrollCarousel, 2500);
+
+        carousel.addEventListener("mouseenter", () => {
+          clearInterval(autoScroll);
+        });
+
+        carousel.addEventListener("mouseleave", () => {
+          autoScroll = setInterval(scrollCarousel, 2500);
+        });
+      }
+
+      function scrollCarousel() {
+        scrollAmount += 260;
+        if (scrollAmount >= carousel.scrollWidth - carousel.clientWidth) {
+          scrollAmount = 0;
+        }
+        carousel.scrollTo({ left: scrollAmount, behavior: "smooth" });
+      }
+
+
+
+      // Reveal animation
+      const reveals = document.querySelectorAll(".reveal");
+      reveals.forEach(el => el.classList.add("active"));
+    });
+
+  </script>
+
+</body>
+
+</html>
